@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuestMaze Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <h1>QuestMaze</h1>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">KDP Puzzle Generator</p>
+            </div>
+
+            <div class="control-group">
+                <label>Maze Style</label>
+                <select id="mazeTypeSelect">
+                    <option value="square">Regular Square Maze</option>
+                    <option value="number">Premium Number Quest (0-9)</option>
+                    <option value="alphabet">Alphabet Mazes (A-Z)</option>
+                    <option value="object">Object Shapes (Duck, etc.)</option>
+                </select>
+            </div>
+
+            <!-- Sub Type (Dynamic) -->
+            <div class="control-group" id="subTypeGroup" style="display: none;">
+                <label id="subTypeLabel">Select Shape</label>
+                <select id="mazeSubTypeSelect">
+                    <!-- Options populated by JS -->
+                </select>
+            </div>
+
+            <!-- Page Count -->
+            <div class="control-group">
+                <label>Pages to Generate</label>
+                <input type="number" id="pageCount" value="20" min="1" max="100">
+            </div>
+
+            <!-- Background Color -->
+            <div class="control-group">
+                <label>Background (Pastel)</label>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="color" id="bgColor" value="#ffffff" style="width: 40px; height: 30px; border: none; cursor: pointer;">
+                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;" onclick="document.getElementById('bgColor').value='#f0f4ff'; document.getElementById('bgColor').dispatchEvent(new Event('input'))">Pastel Blue</button>
+                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;" onclick="document.getElementById('bgColor').value='#fff0f0'; document.getElementById('bgColor').dispatchEvent(new Event('input'))">Pastel Pink</button>
+                </div>
+            </div>
+
+
+            <!-- Maze Config -->
+            <div class="control-group">
+                <label>Difficulty Level</label>
+                <select id="difficultySelect">
+                    <option value="1">Level 1 (Scout)</option>
+                    <option value="2">Level 2 (Explorer)</option>
+                    <option value="3">Level 3 (Hero)</option>
+                    <option value="4">Level 4 (Legend)</option>
+                </select>
+                <div id="difficultyInfo" style="font-size: 0.8rem; color: var(--text-muted); margin-top: -5px;">
+                    10x10 Grid • 1 Waypoint
+                </div>
+
+                <div class="slider-container">
+                    <span style="font-size: 0.8rem; width: 45px;">Grid Size</span>
+                    <input type="range" id="mazeScale" min="30" max="100" value="85">
+                </div>
+                <div class="slider-container">
+                    <span style="font-size: 0.8rem; width: 45px;">Grid Y</span>
+                    <input type="range" id="mazeOffsetY" min="-300" max="300" value="0">
+                </div>
+            </div>
+
+            <!-- Theme Image -->
+            <div class="control-group">
+                <label>Theme Image</label>
+                <input type="file" id="imageUpload" accept="image/png, image/jpeg">
+                <div class="snap-controls">
+                    <button class="snap-btn" data-pos="TL">↖ TL</button>
+                    <button class="snap-btn" data-pos="TR">TR ↗</button>
+                    <button class="snap-btn" data-pos="BL">↙ BL</button>
+                    <button class="snap-btn active" data-pos="BR">BR ↘</button>
+                </div>
+
+                <div class="slider-container">
+                    <span style="font-size: 0.8rem; width: 20px;">X</span>
+                    <input type="range" id="offsetX" min="-600" max="600" value="0">
+                </div>
+                <div class="slider-container">
+                    <span style="font-size: 0.8rem; width: 20px;">Y</span>
+                    <input type="range" id="offsetY" min="-900" max="900" value="0">
+                </div>
+                <div class="slider-container">
+                    <span style="font-size: 0.8rem; width: 20px;">S</span>
+                    <input type="range" id="scale" min="10" max="200" value="100">
+                </div>
+            </div>
+
+            <!-- Global Text -->
+            <div class="control-group">
+                <label>Title Template</label>
+                <input type="text" id="titleTemplate" value="Quest #[n]: Help the [Animal]">
+                <p style="font-size: 0.75rem; color: var(--text-muted);">Use [n] for number.</p>
+            </div>
+
+            <div class="control-group">
+                <label>Author Branding</label>
+                <input type="text" id="authorText" value="© 2024 Puzzle Master">
+            </div>
+
+            <div class="control-group">
+                <label>Preview Options</label>
+                <div style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" id="checkShowSolution" style="width: 18px; height: 18px;">
+                    <span style="font-size: 0.9rem;">Show Solution Path</span>
+                </div>
+            </div>
+
+            <div style="flex: 1;"></div>
+
+            <!-- Actions -->
+            <div class="control-group">
+                <button id="btnShuffle" class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l-5 5M4 4l5 5" />
+                    </svg>
+                    Shuffle All Seeds
+                </button>
+                <button id="btnExport" class="btn btn-action">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                    </svg>
+                    Export Bulk PDF
+                </button>
+            </div>
+        </aside>
+
+        <!-- Workspace -->
+        <main class="workspace">
+            <div class="canvas-container" id="canvasContainer">
+                <!-- Canvas will be sized by JS to match A4 aspect ratio or fixed pixel size -->
+                <canvas id="editorCanvas"></canvas>
+            </div>
+        </main>
+
+        <!-- Bottom Strip -->
+        <div class="bottom-strip" id="thumbnailsContainer">
+            <!-- Thumbnails inserted by JS -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

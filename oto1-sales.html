@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuestMaze PRO - Ultimate OTO1 Upgrade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Outfit:wght@600;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0f1a;
+            --surface: #161b2c;
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.4);
+            --accent: #f43f5e;
+            --accent-glow: rgba(244, 63, 94, 0.4);
+            --success: #10b981;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--accent);
+            color: white;
+            text-align: center;
+            padding: 0.75rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 20px var(--accent-glow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Hero Section */
+        header {
+            padding: 6rem 0 4rem;
+            text-align: center;
+            background: radial-gradient(circle at top center, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #3b82f6, #f43f5e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-title span {
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 900px;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 40px var(--primary-glow);
+            border: 1px solid var(--border);
+            margin-top: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Value Props */
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        /* Visual Feature Block */
+        .visual-feature {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 8rem;
+        }
+
+        .visual-feature:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .visual-text {
+            flex: 1;
+        }
+
+        .visual-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .visual-image {
+            flex: 1;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            max-width: 500px;
+        }
+
+        /* Comparison Table */
+        .comparison {
+            background: var(--surface);
+            border-radius: 30px;
+            padding: 4rem;
+            margin-top: 4rem;
+            border: 1px solid var(--border);
+        }
+
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+
+        .comp-table th,
+        .comp-table td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comp-table th {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .check {
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .cross {
+            color: var(--accent);
+            opacity: 0.5;
+            font-size: 1.2rem;
+        }
+
+        /* Price Section */
+        .pricing {
+            text-align: center;
+            background: linear-gradient(180deg, transparent 0%, rgba(59, 130, 246, 0.05) 100%);
+            padding: 8rem 0;
+        }
+
+        .price-card {
+            background: white;
+            color: #0b0f1a;
+            padding: 4rem;
+            border-radius: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 40px 100px rgba(59, 130, 246, 0.3);
+        }
+
+        .price-card::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 2rem;
+            border-radius: 99px;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #94a3b8;
+            font-size: 1.5rem;
+        }
+
+        .new-price {
+            font-size: 5rem;
+            font-weight: 800;
+            margin: 1rem 0;
+            color: #0b0f1a;
+        }
+
+        .price-sub {
+            color: #64748b;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 1.5rem 4rem;
+            border-radius: 20px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 20px 40px var(--accent-glow);
+        }
+
+        /* Guarantee */
+        .guarantee {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 4rem;
+            color: var(--text-muted);
+        }
+
+        .guarantee img {
+            width: 80px;
+            filter: grayscale(1);
+            opacity: 0.5;
+        }
+
+        footer {
+            padding: 4rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 768px) {
+
+            .visual-feature,
+            .visual-feature:nth-child(even) {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .pricing {
+                padding: 4rem 1rem;
+            }
+
+            .price-card {
+                padding: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        ATTENTION: DO NOT CLOSE THIS PAGE! THIS IS A ONE-TIME PRIVATE OFFER.
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="logo">QuestMaze PRO</div>
+            <h1 class="hero-title">Unlock <span>Unlimited Puzzle Potential</span> & Dominate the KDP Market!</h1>
+            <p class="hero-subtitle">You have the base engine. Now get the 50x Power Upgrade to generate entire books in
+                seconds, not hours.</p>
+
+            <img src="https://raw.githubusercontent.com/maitriukawala-sketch/questmaze---sales-page/main/oto2%20maze.png"
+                alt="QuestMaze Pro Mockup" class="hero-image">
+        </div>
+    </header>
+
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title">The "Secret Weapon" For KDP Self-Publishers</h2>
+
+            <div class="visual-feature">
+                <div class="visual-text">
+                    <div class="badge">Massive Speed</div>
+                    <h2>Generate 20+ Puzzles At Once</h2>
+                    <p>Stop generating one by one. With QuestMaze PRO, you can generate 20, 50, or even 100 unique
+                        puzzles with a single click. Feed the KDP machine with entire books ready for upload in minutes.
+                    </p>
+                </div>
+                <img src="https://raw.githubusercontent.com/maitriukawala-sketch/questmaze---sales-page/main/oto2%20maze.png"
+                    alt="Bulk Generation UI" class="visual-image">
+                <img src="https://raw.githubusercontent.com/maitriukawala-sketch/questmaze---sales-page/main/levels.png"
+                    alt="Difficulty Levels"
+                    style="width:200px; border-radius:10px; border:1px solid var(--border); margin-top:1rem;">
+            </div>
+
+            <div class="visual-feature">
+                <div class="visual-text">
+                    <div class="badge">Stunning Variety</div>
+                    <h2>Premium Shapes & Styles</h2>
+                    <p>Stand out from the thousands of generic square mazes. Unlock Alphabet Mazes (A-Z), Number Mazes
+                        (0-9), and complex Object Shapes like Ducks, Hearts, and Stars. Higher quality means higher
+                        royalties.</p>
+                </div>
+                <img src="https://raw.githubusercontent.com/maitriukawala-sketch/questmaze---sales-page/main/Maze%20style%20oto2.png"
+                    alt="Maze Styles Grid" class="visual-image">
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="badge">PRO EXCLUSIVE</div>
+                    <h3>Pastel Color Engine</h3>
+                    <p>Add professional pastel backgrounds (Blue, Pink, and Custom) to create high-end printable puzzles
+                        that parents and kids love.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="badge">BRANDING</div>
+                    <h3>White Label Output</h3>
+                    <p>Remove our branding and add your own Author/Copyright text recursively across all generated pages
+                        automatically.</p>
+                    <img src="https://raw.githubusercontent.com/maitriukawala-sketch/questmaze---sales-page/main/editable%20title.png"
+                        alt="Editable Title" style="width:100%; border-radius:10px; margin-top:1rem;">
+                </div>
+                <div class="feature-card">
+                    <div class="badge">LAYOUT</div>
+                    <h3>Advanced Image Snapping</h3>
+                    <p>Drop your theme images and snap them precisely to corners (TL, TR, BL, BR) with fine-tuned X/Y/S
+                        control for pixel-perfect logic puzzles.</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">Happy KDP Publishers</h2>
+            <div class="feature-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <img src="https://raw.githubusercontent.com/maitriukawala-sketch/questmaze---sales-page/main/review%20kdp%20.png"
+                    alt="Review 1" style="width:100%; border-radius:15px; border: 1px solid var(--border);">
+                <img src="https://raw.githubusercontent.com/maitriukawala-sketch/questmaze---sales-page/main/review%20kdp%202.png"
+                    alt="Review 2" style="width:100%; border-radius:15px; border: 1px solid var(--border);">
+                <img src="https://raw.githubusercontent.com/maitriukawala-sketch/questmaze---sales-page/main/review%20kdp%203.png"
+                    alt="Review 3" style="width:100%; border-radius:15px; border: 1px solid var(--border);">
+                <img src="https://raw.githubusercontent.com/maitriukawala-sketch/questmaze---sales-page/main/review%20kdp%204.png"
+                    alt="Review 4" style="width:100%; border-radius:15px; border: 1px solid var(--border);">
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: rgba(255,255,255,0.02);">
+        <div class="container">
+            <h2 class="section-title">Why You Need The PRO Upgrade</h2>
+            <div class="comparison">
+                <table class="comp-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>QuestMaze Basic (FE)</th>
+                            <th>QuestMaze PRO (OTO1)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Bulk Generation</td>
+                            <td>1 Page at a time</td>
+                            <td><span class="check">✔ 20-100 Pages in 1 Click</span></td>
+                        </tr>
+                        <tr>
+                            <td>Maze Shapes</td>
+                            <td>Square Only</td>
+                            <td><span class="check">✔ Alphabet, Numbers, Objects</span></td>
+                        </tr>
+                        <tr>
+                            <td>Color Customization</td>
+                            <td><span class="cross">✘ None</span></td>
+                            <td><span class="check">✔ Premium Pastels & Colors</span></td>
+                        </tr>
+                        <tr>
+                            <td>Bulk PDF Export</td>
+                            <td><span class="cross">✘ Limited</span></td>
+                            <td><span class="check">✔ High-Speed Bulk PDF Export</span></td>
+                        </tr>
+                        <tr>
+                            <td>Solution Path Logic</td>
+                            <td><span class="cross">✘ Basic</span></td>
+                            <td><span class="check">✔ Dynamic Toggle Solution Paths</span></td>
+                        </tr>
+                        <tr>
+                            <td>Commercial Rights</td>
+                            <td>Standard</td>
+                            <td><span class="check">✔ UNLIMITED Commercial Use</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">One-Time Investment. Lifetime Profits.</h2>
+
+            <div class="price-card">
+                <p style="font-weight: 700; color: var(--accent); margin-bottom: 1rem;">TODAY'S SPECIAL PRICE</p>
+                <div class="old-price">$97.00</div>
+                <div class="new-price">$25</div>
+                <p class="price-sub">One-time payment. No monthly fees. Period.</p>
+
+                <a href="#" class="cta-button">YES! UPGRADE ME TO PRO NOW</a>
+
+                <div class="guarantee">
+                    <p>Secure 128-bit Encrypted Checkout</p>
+
+                </div>
+            </div>
+
+            <p style="margin-top: 4rem; color: var(--text-muted); font-style: italic;">
+                * This offer is ONLY available on this page. If you skip this, you will have to pay the full $97 price
+                later.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 QuestMaze Pro. All rights reserved.</p>
+            <p style="font-size: 0.8rem; margin-top: 1rem;">Disclaimer: Sales figures and results shown are not
+                guaranteed. Success in KDP publishing requires effort and quality content. QuestMaze is a tool to help
+                you create that content faster.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
